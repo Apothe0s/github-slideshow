@@ -1,13 +1,97 @@
----
-layout: presentation
----
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Learn AI & Web Development</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Header -->
+        <header class="chat-header">
+            <div class="header-brand">
+                <div class="bot-avatar-header">
+                    <i class="fa-solid fa-robot"></i>
+                    <span class="status-dot"></span>
+                </div>
+                <div class="header-info">
+                    <h1>AI Assistant</h1>
+                    <p class="status-text">Online & Ready to help</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggleBtn" class="icon-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="clearChatBtn" class="btn btn-outline" title="Clear Chat History">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Clear Chat</span>
+                </button>
+            </div>
+        </header>
 
-{% for post in site.posts reversed %}
-	{% include slide.html %}
-	<div class="page-break"></div>
-{% endfor %}
-{% unless site.simple-slideshow %}
-{% if site.overview %}
-<section id="overview" class="step" {% for attr in site.overview-data %} data-{{attr[0]}}="{{attr[1]}}"{% endfor %}></section>
-{% endif %}
-{% endunless %}
+        <!-- Security / Architecture Banner -->
+        <div class="api-security-banner">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>
+                <strong>Learning Note:</strong> Frontend JS routes through a separated <code>sendMessageToAI()</code> module.
+                Never expose secret API keys on the client!
+            </span>
+        </div>
+
+        <!-- Chat Container -->
+        <main class="chat-main">
+            <!-- Messages Display Area -->
+            <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+                <!-- Dynamic messages injected via script.js -->
+            </div>
+
+            <!-- Example Prompt Suggestions -->
+            <div class="prompt-suggestions-container">
+                <p class="suggestions-title"><i class="fa-solid fa-lightbulb"></i> Try asking:</p>
+                <div class="prompt-pills">
+                    <button class="prompt-pill" data-prompt="Explain JavaScript to me">
+                        ⚡ Explain JavaScript to me
+                    </button>
+                    <button class="prompt-pill" data-prompt="Give me a project idea">
+                        💡 Give me a project idea
+                    </button>
+                    <button class="prompt-pill" data-prompt="Help me learn HTML">
+                        🌐 Help me learn HTML
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="chat-footer">
+            <form id="chatForm" class="input-form" onsubmit="return false;">
+                <div class="input-wrapper">
+                    <textarea
+                        id="userInput"
+                        placeholder="Ask anything about coding or AI..."
+                        rows="1"
+                        maxlength="1000"
+                        aria-label="Type your message"
+                        required></textarea>
+                    <button type="submit" id="sendBtn" class="send-btn" aria-label="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+            <div class="footer-note">
+                Press <strong>Enter</strong> to send &bull; <strong>Shift + Enter</strong> for a new line
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
